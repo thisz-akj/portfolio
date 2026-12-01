@@ -1,0 +1,40 @@
+.shell {
+  max-width: 1160px;
+  margin: clamp(1rem, 4vw, 4rem) auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: #272320;
+  color: #f5efe2;
+  border: 1px solid #766757;
+  border-radius: 1.25rem;
+}
+.back, .heading span, .tabs { color: #ff9352; }
+.heading { margin-top: 2rem; }
+.heading span { font-size: .8rem; letter-spacing: .12em; }
+.heading h1 {
+  margin: .2em 0;
+  font: 900 clamp(2.6rem, 8vw, 6rem)/.95 system-ui, sans-serif;
+  letter-spacing: -.065em;
+  text-transform: uppercase;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.choices a {
+  display: grid;
+  gap: .3rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid #ff9352;
+  border-radius: .75rem .5rem .8rem .4rem;
+  color: #f5efe2;
+}
+.choices a:first-child { background: #ff9352; color: #272320; }
+.choices a:hover { box-shadow: 4px 4px #aa532c; }
+.choices strong { font-size: clamp(1.2rem, 4vw, 1.7rem); }
+.choices small { font-size: .9rem; }
+.media { display: block; width: 100%; height: auto; margin-top: 1rem; border-radius: .75rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.screen, .mobile { margin: 2rem 0; scroll-margin-top: 6rem; }
+.mobile { max-width: 360px; }

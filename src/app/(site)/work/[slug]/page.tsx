@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getProject, projects } from "@/content/projects";
 import { Reveal } from "@/components/shared/Reveal";
+import { FieldTrailShowcase } from "./FieldTrailShowcase";
 import { LoopVideo } from "@/components/shared/LoopVideo";
 
 export function generateStaticParams() {
@@ -17,10 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return p ? { title: p.title, description: p.summary } : {};
 }
 
-export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
+export default async function CaseStudy({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ view?: string }> }) {
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) notFound();
+  if (p.slug === "field-and-trail" && p.walkthroughUrl) {
+    const { view } = await searchParams;
+    return <FieldTrailShowcase view={view} walkthroughUrl={p.walkthroughUrl} />;
+  }
   const i = projects.findIndex((x) => x.slug === slug);
   const next = projects[(i + 1) % projects.length];
 
