@@ -44,8 +44,13 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             </span>
           ))}
         </div>
-        {(p.demoUrl || p.repo) && (
+        {(p.walkthroughUrl || p.demoUrl || p.repo) && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "1.75rem" }}>
+            {p.walkthroughUrl && (
+              <a href="#watch-demo" className="btn-pill">
+                Watch Demo <ArrowUpRight size={16} />
+              </a>
+            )}
             {p.demoUrl && (
               <Link href={p.demoUrl} className="btn-pill">
                 Open live demo <ArrowUpRight size={16} />
@@ -59,6 +64,12 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           </div>
         )}
       </div>
+
+      {p.walkthroughUrl && (
+        <section id="watch-demo" aria-label="Checkout walkthrough" style={{ marginTop: "2rem" }}>
+          <video controls playsInline preload="metadata" poster={p.cover} src={p.walkthroughUrl} style={{ width: "100%" }} />
+        </section>
+      )}
 
       <Reveal className="gallery">
         {p.clip && (

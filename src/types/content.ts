@@ -143,6 +143,7 @@ export interface Project {
   repo?: string;
   /** Link to a working demo of the project (shown as "Open live demo") */
   demoUrl?: string;
+  walkthroughUrl?: string;
   /** Looping clip (mp4 in public/video, poster = same name .webp) shown above the gallery */
   clip?: string;
   /** Why it stands out (shown in the computer-vision page's article for this project) */

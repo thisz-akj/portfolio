@@ -3,6 +3,24 @@ import type { Project } from "@/types/content";
 /** Facts below come from the project READMEs in the owner's repositories (Ops Suite: from this repository). */
 export const projects: Project[] = [
   {
+    slug: "field-and-trail",
+    field: "ai",
+    index: "FT",
+    title: "Field & Trail: AI Shopping and Checkout",
+    client: "Self-initiated · ecommerce demo",
+    tags: ["AI Automation", "Ecommerce", "Web Design"],
+    year: "2026",
+    summary: "An outdoor gear store where shoppers can find a product by size and budget, add it to their bag, and confirm an order in chat.",
+    cover: "/work/field-and-trail.webp",
+    gallery: ["/work/field-and-trail.webp"],
+    problem: "Shoppers who know their size and budget still have to search across products and check each variant before ordering.",
+    contribution: "Designed and built the storefront, catalog, shopping assistant, checkout, customer accounts, and staff inventory tools.",
+    results: [{ label: "Verified in the walkthrough", value: "Paid test order" }],
+    lessons: ["Show the exact item, size, quantity, and total before the customer confirms checkout."],
+    featured: false,
+    walkthroughUrl: "/video/field-and-trail-walkthrough.mp4",
+  },
+  {
     slug: "ops-suite",
     field: "ai",
     index: "01",
